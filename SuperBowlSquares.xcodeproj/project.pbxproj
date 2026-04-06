@@ -1,0 +1,390 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		098B6470D7E3B56FADF05898 /* SquaresBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79ED9EBBB7ACC40A276B951 /* SquaresBoardView.swift */; };
+		189CE631935A6D3A9FC39C87 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF56506A2D52C396AFD267E /* GameModels.swift */; };
+		1ADD6E64621BA5CDD93435BB /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23DF6DE0C7B1AB7BB00EB239 /* AppModel.swift */; };
+		4A20250A565A178BFA842DDD /* SeededGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1381A901B69394CD80D83227 /* SeededGenerator.swift */; };
+		4A76AF6DB7758983D5ABE256 /* ViewStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC75B526FA24E970D77858F /* ViewStyles.swift */; };
+		4FE9F41E65BB438A9E0CB5F6 /* TextMessageComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BA4CA8C2D75712FC5A781A /* TextMessageComposer.swift */; };
+		5540F21251530FE6A7718EDE /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5027238464CE38200ADE9BBC /* DashboardView.swift */; };
+		8732C2F0E5201B5855A2237F /* SuperBowlSquaresApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A507C710091DC42BE0119194 /* SuperBowlSquaresApp.swift */; };
+		B074C43FB6D12A12C4CC9650 /* GameDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDEFC2F58C207AF26A133A6 /* GameDetailView.swift */; };
+		B89782FDA602B314A216ECB2 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DB46CB3C2DB8E7B29FB71DD /* SampleData.swift */; };
+		CB15422749FAE9C18B9D97BE /* HistoricalOddsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080A74B38C7A950A5A4BC87C /* HistoricalOddsCalculator.swift */; };
+		EEB90418C68734513E9D2EBF /* CreateGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95E5851215EB49EA06DCAA4 /* CreateGameView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		080A74B38C7A950A5A4BC87C /* HistoricalOddsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoricalOddsCalculator.swift; sourceTree = "<group>"; };
+		1381A901B69394CD80D83227 /* SeededGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeededGenerator.swift; sourceTree = "<group>"; };
+		23DF6DE0C7B1AB7BB00EB239 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		3D27B8C7F2739CED68AC6E1B /* SuperBowlSquares.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SuperBowlSquares.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5027238464CE38200ADE9BBC /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		6FDEFC2F58C207AF26A133A6 /* GameDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDetailView.swift; sourceTree = "<group>"; };
+		8DB46CB3C2DB8E7B29FB71DD /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		9AC75B526FA24E970D77858F /* ViewStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewStyles.swift; sourceTree = "<group>"; };
+		A507C710091DC42BE0119194 /* SuperBowlSquaresApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuperBowlSquaresApp.swift; sourceTree = "<group>"; };
+		B79ED9EBBB7ACC40A276B951 /* SquaresBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquaresBoardView.swift; sourceTree = "<group>"; };
+		DFF56506A2D52C396AFD267E /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
+		E95E5851215EB49EA06DCAA4 /* CreateGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateGameView.swift; sourceTree = "<group>"; };
+		F9BA4CA8C2D75712FC5A781A /* TextMessageComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextMessageComposer.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1FA62DA52D27A2773BB55F62 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				E95E5851215EB49EA06DCAA4 /* CreateGameView.swift */,
+				5027238464CE38200ADE9BBC /* DashboardView.swift */,
+				6FDEFC2F58C207AF26A133A6 /* GameDetailView.swift */,
+				B79ED9EBBB7ACC40A276B951 /* SquaresBoardView.swift */,
+			);
+			name = Features;
+			path = SuperBowlSquares/Features;
+			sourceTree = "<group>";
+		};
+		690121461B575FA63AD7E9CE /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				23DF6DE0C7B1AB7BB00EB239 /* AppModel.swift */,
+				080A74B38C7A950A5A4BC87C /* HistoricalOddsCalculator.swift */,
+			);
+			name = Services;
+			path = SuperBowlSquares/Services;
+			sourceTree = "<group>";
+		};
+		6EF0B7CE05CEDE65A7920DD8 /* Supporting */ = {
+			isa = PBXGroup;
+			children = (
+				8DB46CB3C2DB8E7B29FB71DD /* SampleData.swift */,
+				1381A901B69394CD80D83227 /* SeededGenerator.swift */,
+				F9BA4CA8C2D75712FC5A781A /* TextMessageComposer.swift */,
+				9AC75B526FA24E970D77858F /* ViewStyles.swift */,
+			);
+			name = Supporting;
+			path = SuperBowlSquares/Supporting;
+			sourceTree = "<group>";
+		};
+		9FC7C1540F8556916CC70942 = {
+			isa = PBXGroup;
+			children = (
+				D38D245F4DE9C71E2AE97B40 /* App */,
+				1FA62DA52D27A2773BB55F62 /* Features */,
+				CBE797A277319F855D2EA23A /* Models */,
+				690121461B575FA63AD7E9CE /* Services */,
+				6EF0B7CE05CEDE65A7920DD8 /* Supporting */,
+				F107C24F68C72F5C8F7E7589 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CBE797A277319F855D2EA23A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DFF56506A2D52C396AFD267E /* GameModels.swift */,
+			);
+			name = Models;
+			path = SuperBowlSquares/Models;
+			sourceTree = "<group>";
+		};
+		D38D245F4DE9C71E2AE97B40 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A507C710091DC42BE0119194 /* SuperBowlSquaresApp.swift */,
+			);
+			name = App;
+			path = SuperBowlSquares/App;
+			sourceTree = "<group>";
+		};
+		F107C24F68C72F5C8F7E7589 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3D27B8C7F2739CED68AC6E1B /* SuperBowlSquares.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A4993F96C74315D020FE53EA /* SuperBowlSquares */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 46A617C1E1DF2C7ADB6CBC31 /* Build configuration list for PBXNativeTarget "SuperBowlSquares" */;
+			buildPhases = (
+				B9FE71965D03EFE477FB5B63 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SuperBowlSquares;
+			packageProductDependencies = (
+			);
+			productName = SuperBowlSquares;
+			productReference = 3D27B8C7F2739CED68AC6E1B /* SuperBowlSquares.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		429CD1DF4AF961B9F0472C45 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A4993F96C74315D020FE53EA = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A9CC536D8FD74D39CFDD64E5 /* Build configuration list for PBXProject "SuperBowlSquares" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9FC7C1540F8556916CC70942;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F107C24F68C72F5C8F7E7589 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A4993F96C74315D020FE53EA /* SuperBowlSquares */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B9FE71965D03EFE477FB5B63 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1ADD6E64621BA5CDD93435BB /* AppModel.swift in Sources */,
+				EEB90418C68734513E9D2EBF /* CreateGameView.swift in Sources */,
+				5540F21251530FE6A7718EDE /* DashboardView.swift in Sources */,
+				B074C43FB6D12A12C4CC9650 /* GameDetailView.swift in Sources */,
+				189CE631935A6D3A9FC39C87 /* GameModels.swift in Sources */,
+				CB15422749FAE9C18B9D97BE /* HistoricalOddsCalculator.swift in Sources */,
+				B89782FDA602B314A216ECB2 /* SampleData.swift in Sources */,
+				4A20250A565A178BFA842DDD /* SeededGenerator.swift in Sources */,
+				098B6470D7E3B56FADF05898 /* SquaresBoardView.swift in Sources */,
+				8732C2F0E5201B5855A2237F /* SuperBowlSquaresApp.swift in Sources */,
+				4FE9F41E65BB438A9E0CB5F6 /* TextMessageComposer.swift in Sources */,
+				4A76AF6DB7758983D5ABE256 /* ViewStyles.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		13B91125A0AD3CFE69814FB9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		375332E26233155944C6B2DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9D7E11566188A890E926B9FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Super Bowl Squares";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = (
+					UIInterfaceOrientationPortrait,
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bc.superbowlsquares;
+				PRODUCT_NAME = SuperBowlSquares;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FF2DDFF40E1A8D23DE633D7B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Super Bowl Squares";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = (
+					UIInterfaceOrientationPortrait,
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bc.superbowlsquares;
+				PRODUCT_NAME = SuperBowlSquares;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		46A617C1E1DF2C7ADB6CBC31 /* Build configuration list for PBXNativeTarget "SuperBowlSquares" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF2DDFF40E1A8D23DE633D7B /* Debug */,
+				9D7E11566188A890E926B9FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9CC536D8FD74D39CFDD64E5 /* Build configuration list for PBXProject "SuperBowlSquares" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				375332E26233155944C6B2DA /* Debug */,
+				13B91125A0AD3CFE69814FB9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 429CD1DF4AF961B9F0472C45 /* Project object */;
+}

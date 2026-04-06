@@ -1,0 +1,40 @@
+name: SuperBowlSquares
+options:
+  bundleIdPrefix: com.bc
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+targets:
+  SuperBowlSquares:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: SuperBowlSquares/App
+      - path: SuperBowlSquares/Models
+      - path: SuperBowlSquares/Services
+      - path: SuperBowlSquares/Features
+      - path: SuperBowlSquares/Supporting
+    resources:
+      - path: SuperBowlSquares/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bc.superbowlsquares
+        PRODUCT_NAME: SuperBowlSquares
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Super Bowl Squares
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone:
+          - UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+    scheme:
+      gatherCoverageData: false
