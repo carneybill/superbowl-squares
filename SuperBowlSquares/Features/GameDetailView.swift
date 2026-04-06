@@ -143,6 +143,10 @@ struct GameDetailView: View {
                 MetricChip(label: "Validated", value: "\(game.validatedParticipants.count)")
             }
 
+            Text("Cost per square: \(game.squarePrice.formatted(.currency(code: "USD")))")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white.opacity(0.82))
+
             PayoutBreakdownView(payout: game.payout)
 
             switch game.status {
@@ -442,10 +446,10 @@ struct GameDetailView: View {
         """
         Hi \(participant.name),
 
-        \(game.owner.displayName) invited you to "\(game.title)" for \(game.teamOneName) vs \(game.teamTwoName).
+        \(game.owner.displayName) invited you to "\(game.title)" for \(game.matchupText).
         Sport: \(game.sport.rawValue)
         Owner: \(game.ownerDisplayText)
-        Square price: \(game.squarePrice.formatted(.currency(code: "USD")))
+        Cost per square: \(game.squarePrice.formatted(.currency(code: "USD")))
         Payouts: \(game.payoutSummaryText)
         If the board fills, a \(game.lockdownDurationMinutes)-minute lockdown countdown starts before numbers are randomized.
         Latest owner lock: \(game.closesAt.formatted(date: .abbreviated, time: .shortened))

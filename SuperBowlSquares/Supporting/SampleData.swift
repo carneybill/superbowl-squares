@@ -17,7 +17,7 @@ enum SampleData {
             lockdownDurationMinutes: 10,
             squarePrice: 25,
             payout: GameSport.football.defaultPayoutStructure,
-            notes: "Football uses Q1, halftime, Q3, and final payout checkpoints."
+            notes: "Football starts with 1st quarter, 2nd quarter, 3rd quarter, and final score payout checkpoints."
         )
 
         let participants = [

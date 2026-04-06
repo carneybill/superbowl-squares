@@ -86,18 +86,18 @@ enum GameSport: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .football:
             return PayoutStructure(checkpoints: [
-                PayoutCheckpoint(title: "Q1", percentage: 20),
-                PayoutCheckpoint(title: "Halftime", percentage: 20),
-                PayoutCheckpoint(title: "Q3", percentage: 20),
-                PayoutCheckpoint(title: "Final", percentage: 40)
+                PayoutCheckpoint(title: "1st Quarter", percentage: 20),
+                PayoutCheckpoint(title: "2nd Quarter", percentage: 20),
+                PayoutCheckpoint(title: "3rd Quarter", percentage: 20),
+                PayoutCheckpoint(title: "Final Score", percentage: 40)
             ])
 
         case .basketball:
             return PayoutStructure(checkpoints: [
-                PayoutCheckpoint(title: "Q1", percentage: 15),
+                PayoutCheckpoint(title: "1st Quarter", percentage: 15),
                 PayoutCheckpoint(title: "Halftime", percentage: 20),
-                PayoutCheckpoint(title: "Q3", percentage: 25),
-                PayoutCheckpoint(title: "Final", percentage: 40)
+                PayoutCheckpoint(title: "3rd Quarter", percentage: 25),
+                PayoutCheckpoint(title: "Final Score", percentage: 40)
             ])
 
         case .baseball:
@@ -105,7 +105,7 @@ enum GameSport: String, CaseIterable, Codable, Identifiable {
                 PayoutCheckpoint(title: "3rd Inning", percentage: 10),
                 PayoutCheckpoint(title: "5th Inning", percentage: 15),
                 PayoutCheckpoint(title: "7th Inning", percentage: 25),
-                PayoutCheckpoint(title: "Final", percentage: 50)
+                PayoutCheckpoint(title: "Final Score", percentage: 50)
             ])
 
         case .hockey:
@@ -113,7 +113,7 @@ enum GameSport: String, CaseIterable, Codable, Identifiable {
                 PayoutCheckpoint(title: "1st Period", percentage: 25),
                 PayoutCheckpoint(title: "2nd Period", percentage: 25),
                 PayoutCheckpoint(title: "3rd Period", percentage: 20),
-                PayoutCheckpoint(title: "Final", percentage: 30)
+                PayoutCheckpoint(title: "Final Score", percentage: 30)
             ])
         }
     }
@@ -267,6 +267,10 @@ struct SquaresGame: Identifiable, Hashable, Codable {
         "\(owner.displayName) • \(owner.phoneNumber)"
     }
 
+    var matchupText: String {
+        "\(teamOneName) vs \(teamTwoName)"
+    }
+
     var payoutSummaryText: String {
         payout.summaryText
     }
@@ -275,8 +279,8 @@ struct SquaresGame: Identifiable, Hashable, Codable {
         """
         \(owner.displayName) invited you to "\(title)".
         Sport: \(sport.rawValue)
-        Matchup: \(teamOneName) vs \(teamTwoName)
-        Square price: \(squarePrice.formatted(.currency(code: "USD")))
+        Matchup: \(matchupText)
+        Cost per square: \(squarePrice.formatted(.currency(code: "USD")))
         Payouts: \(payoutSummaryText)
         Board rule: when the board fills, a \(lockdownDurationMinutes)-minute lockdown countdown starts before numbers are randomized.
         Latest owner lock: \(closesAt.formatted(date: .abbreviated, time: .shortened))
@@ -342,9 +346,18 @@ struct SquaresGame: Identifiable, Hashable, Codable {
     }
 
     var lockedBoardMessageText: String {
-        """
+        let teamPlacementText: String
+
+        if let boardConfiguration {
+            teamPlacementText = "Rows: \(boardConfiguration.rowTeamName). Columns: \(boardConfiguration.columnTeamName)."
+        } else {
+            teamPlacementText = "Matchup: \(matchupText)."
+        }
+
+        return """
         \(title) is now locked.
         Sport: \(sport.rawValue)
+        \(teamPlacementText)
         Numbers and team placement are final.
         Payouts: \(payoutSummaryText)
         No changes can be made to this board.
@@ -560,17 +573,23 @@ struct CreateGameDraft {
         .addingTimeInterval(-3600) ?? .now
     var lockdownDurationMinutes: Int = 10
     var squarePrice: Double = 20
-    var notes: String = "Payout checkpoints follow the selected sport."
-
-    var payout: PayoutStructure {
-        sport.defaultPayoutStructure
-    }
+    var payout: PayoutStructure = GameSport.football.defaultPayoutStructure
+    var notes: String = "Payout checkpoints start with sport defaults and can be customized by the owner."
 
     var owner: GameOwner {
         GameOwner(
             name: ownerName.trimmingCharacters(in: .whitespacesAndNewlines),
             phoneNumber: ownerPhoneNumber.trimmingCharacters(in: .whitespacesAndNewlines)
         )
+    }
+
+    var hasNamedTeams: Bool {
+        !teamOneName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !teamTwoName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var matchupText: String {
+        "\(teamOneName.trimmingCharacters(in: .whitespacesAndNewlines)) vs \(teamTwoName.trimmingCharacters(in: .whitespacesAndNewlines))"
     }
 
     var isValid: Bool {
@@ -589,6 +608,10 @@ struct CreateGameDraft {
         if closesAt >= gameDate {
             closesAt = gameDate.addingTimeInterval(-3600)
         }
+    }
+
+    mutating func resetPayoutToSportDefault() {
+        payout = sport.defaultPayoutStructure
     }
 }
 

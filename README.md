@@ -4,7 +4,7 @@ Native iPhone MVP for running football, basketball, baseball, and hockey squares
 
 ## What the app does
 
-- Create a squares game with an owner, sport, two teams, square price, payout split, and start date.
+- Create a squares game with an owner, sport, two teams, cost per square, payout split, and start date.
 - Store exactly one identifiable owner per game.
 - Add participants with phone numbers and mark them as `Invited` or `Validated`.
 - Assign any open square on the 10x10 board while the board is still open.
@@ -14,11 +14,11 @@ Native iPhone MVP for running football, basketball, baseball, and hockey squares
   - the digits `0...9` on each axis
 - Show each validated participant which score endings to watch for after the board locks.
 - Launch an SMS composer for the lockdown broadcast so all participants can be notified before randomization.
-- Change payout checkpoints automatically by sport:
-  - football: Q1, halftime, Q3, final
-  - basketball: Q1, halftime, Q3, final
-  - hockey: 1st period, 2nd period, 3rd period, final
-  - baseball: 3rd inning, 5th inning, 7th inning, final
+- Start each sport with a default payout structure that the owner can edit as long as the total stays at 100%:
+  - football: 1st quarter, 2nd quarter, 3rd quarter, final score
+  - basketball: 1st quarter, halftime, 3rd quarter, final score
+  - hockey: 1st period, 2nd period, 3rd period, final score
+  - baseball: 3rd inning, 5th inning, 7th inning, final score
 - Estimate square value with sport-specific score-ending weights so participants can see a heuristic percentage chance of hitting each sport's scoring checkpoints.
 - Launch the Messages composer with prefilled invite or update text.
 

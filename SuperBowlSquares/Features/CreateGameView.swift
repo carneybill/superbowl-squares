@@ -10,6 +10,10 @@ struct CreateGameView: View {
         Locale.current.currency?.identifier ?? "USD"
     }
 
+    private var payoutDefaultSummary: String {
+        draft.sport.defaultPayoutStructure.summaryText
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -29,9 +33,18 @@ struct CreateGameView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Section("Teams") {
-                    TextField("Team one", text: $draft.teamOneName)
-                    TextField("Team two", text: $draft.teamTwoName)
+                Section("Matchup") {
+                    TextField("First team name", text: $draft.teamOneName)
+                    TextField("Second team name", text: $draft.teamTwoName)
+
+                    if draft.hasNamedTeams {
+                        Text("Matchup: \(draft.matchupText)")
+                            .font(.subheadline.weight(.semibold))
+                    }
+
+                    Text("The owner identifies the two teams here. When the board locks, the app randomizes which team lands on rows and which lands on columns.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section("Timing") {
@@ -63,21 +76,52 @@ struct CreateGameView: View {
 
                 Section("Pricing") {
                     TextField(
-                        "Square price",
+                        "Cost per square",
                         value: $draft.squarePrice,
                         format: .currency(code: currencyCode)
                     )
                     .keyboardType(.decimalPad)
 
-                    Text("Payout checkpoints update automatically for the selected sport.")
+                    Text("The owner sets the cost per square for this game.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
 
                 Section("Payouts") {
-                    PayoutBreakdownView(payout: draft.payout)
+                    ForEach(Array(draft.payout.checkpoints.indices), id: \.self) { index in
+                        Stepper(value: payoutPercentageBinding(for: index), in: 0...100) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(draft.payout.checkpoints[index].title)
 
-                    Text(draft.payout.summaryText)
+                                Text("\(draft.payout.checkpoints[index].percentage)%")
+                                    .font(.footnote.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+
+                    HStack {
+                        Text("Total")
+                            .fontWeight(.semibold)
+
+                        Spacer()
+
+                        Text("\(draft.payout.totalPercentage)%")
+                            .font(.body.monospacedDigit().weight(.semibold))
+                            .foregroundStyle(draft.payout.isValid ? .green : .red)
+                    }
+
+                    if !draft.payout.isValid {
+                        Text("Payout percentages must add up to 100% before you can create the game.")
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                    }
+
+                    Button("Reset to \(draft.sport.rawValue) Defaults") {
+                        draft.resetPayoutToSportDefault()
+                    }
+
+                    Text("\(draft.sport.rawValue) starts with \(payoutDefaultSummary). The owner can change these percentages as long as the total stays at 100%.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -106,6 +150,20 @@ struct CreateGameView: View {
             .onChange(of: draft.gameDate) { _, _ in
                 draft.alignCloseDate()
             }
+            .onChange(of: draft.sport) { _, _ in
+                draft.resetPayoutToSportDefault()
+            }
         }
+    }
+
+    private func payoutPercentageBinding(for index: Int) -> Binding<Int> {
+        Binding(
+            get: {
+                draft.payout.checkpoints[index].percentage
+            },
+            set: { newValue in
+                draft.payout.checkpoints[index].percentage = min(100, max(0, newValue))
+            }
+        )
     }
 }

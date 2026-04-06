@@ -119,7 +119,7 @@ private struct GameRowCard: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.white.opacity(0.82))
 
-                    Text("\(game.teamOneName) vs \(game.teamTwoName)")
+                    Text(game.matchupText)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.white.opacity(0.78))
                 }
